@@ -1,0 +1,9 @@
+dev_payload = run_harness(dev_tasks, FinalHarness, harness_name="notebook_baseline_dev") if dev_tasks else None
+if dev_payload and dev_answers:
+    dev_report = score_dev_submission(dev_payload, dev_answers)
+    print(json.dumps(dev_report, ensure_ascii=False, indent=2))
+    first_key = next(iter(dev_payload["answers"]))
+    print("first dev answer:")
+    print(json.dumps(dev_payload["answers"][first_key], ensure_ascii=False, indent=2))
+else:
+    print("dev data is not available")

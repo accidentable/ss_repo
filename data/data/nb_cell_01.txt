@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+import zipfile
+from pathlib import Path
+from typing import Any
+
+SUBMISSION_SCHEMA = "scpc.final.answer.v1"
+FIXED_SLM_ID = "scpc-final-fixed-slm-local-facade"
+ROOT = Path.cwd()
+
+if (ROOT / "SCPC2026_Final_data.zip").is_file() and not (ROOT / "data").is_dir():
+    with zipfile.ZipFile(ROOT / "SCPC2026_Final_data.zip") as zf:
+        zf.extractall(ROOT)
+
+DATA_CANDIDATES = [
+    ROOT / "participant" / "data",
+    ROOT / "data",
+    ROOT,
+    ROOT.parent / "participant" / "data",
+]
+DATA_DIR = next((p for p in DATA_CANDIDATES if (p / "screening_tasks.jsonl").is_file()), None)
+if DATA_DIR is None:
+    checked = "\n".join(str(p) for p in DATA_CANDIDATES)
+    raise FileNotFoundError("screening_tasks.jsonl을 찾지 못했습니다. 확인한 위치:\n" + checked)
+PACKAGE_DIR = DATA_DIR.parent if DATA_DIR.name == "data" else DATA_DIR
+
+print("DATA_DIR:", DATA_DIR)
+print("PACKAGE_DIR:", PACKAGE_DIR)

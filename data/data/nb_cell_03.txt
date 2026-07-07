@@ -1,0 +1,18 @@
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+screening_tasks = load_jsonl(DATA_DIR / "screening_tasks.jsonl")
+dev_tasks = load_jsonl(DATA_DIR / "dev_tasks.jsonl") if (DATA_DIR / "dev_tasks.jsonl").is_file() else []
+dev_answers = load_json(DATA_DIR / "dev_answers.json") if (DATA_DIR / "dev_answers.json").is_file() else None
+submission_schema = load_json(PACKAGE_DIR / "submission_schema.json") if (PACKAGE_DIR / "submission_schema.json").is_file() else None
+
+print("screening_tasks:", len(screening_tasks))
+print("dev_tasks:", len(dev_tasks))
+print("dev_answers included:", dev_answers is not None)
+print("first screening task id:", screening_tasks[0].get("id") if screening_tasks else None)

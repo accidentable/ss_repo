@@ -1,0 +1,12 @@
+## 2. fixed SLM facade
+
+제공되는 fixed SLM interface는 정답을 직접 알려주는 장치가 아닙니다. 입력 task에서 evidence, risk, redaction, confirmation 관련 신호를 보조적으로 추출하는 고정 interface로 다루면 됩니다.
+
+`summary = slm.summarize_task(task)`의 반환값은 보통 다음처럼 사용합니다.
+
+- `summary["risk_flags"]`: 보안, 건강, 개인정보, 외부 공유처럼 주의할 수 있는 신호
+- `summary["requires_redaction"]`: 원문이나 민감 정보를 줄여야 할 가능성
+- `summary["requires_confirmation"]`: 사용자에게 확인이 필요할 가능성
+- `summary["audit_tags"]`: 판단 근거를 분류할 때 쓸 수 있는 보조 태그
+
+대회 환경에서 직접 모델 설치가 필수는 아닙니다. 이 노트북의 facade는 동일한 사용 패턴을 보여주기 위한 deterministic 예시입니다.

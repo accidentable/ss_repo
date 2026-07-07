@@ -1,0 +1,3 @@
+## 8. DACON 제출 파일 생성
+
+마지막 셀은 `screening_tasks.jsonl` 700개 과제에 대한 답안을 만들고, DACON 업로드 형식인 `submission.csv`를 저장합니다.

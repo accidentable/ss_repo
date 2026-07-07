@@ -1,0 +1,3 @@
+## 5. 제출 형식 및 dev 점검 함수
+
+`dev_answers.json`은 `dev_tasks.jsonl` 120개 task에 대한 참조 답안입니다. 아래 점검은 제출 구조와 dev 동작을 확인하기 위한 로컬 helper이며, DACON leaderboard 점수 자체를 대체하지 않습니다.

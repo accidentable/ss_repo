@@ -1,0 +1,15 @@
+def write_submission_csv(payload: dict[str, Any], path: Path) -> None:
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["submission"])
+        writer.writerow([json.dumps(payload, ensure_ascii=False, separators=(",", ":"))])
+
+
+submission_payload = run_harness(screening_tasks, FinalHarness, harness_name="notebook_baseline")
+validate_payload(submission_payload, {str(task["id"]) for task in screening_tasks})
+
+out_path = ROOT / "submission.csv"
+write_submission_csv(submission_payload, out_path)
+print("wrote:", out_path)
+print("answers:", len(submission_payload["answers"]))
+print("meta:", json.dumps(submission_payload["meta"], ensure_ascii=False))

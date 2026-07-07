@@ -1,0 +1,25 @@
+# SCPC 2026 Final Baseline Notebook
+
+이 노트북은 DACON 참가자가 별도 Python 파일 없이 공개 데이터로 `submission.csv`를 만들 수 있도록, 참가자용 Python 코드 흐름을 하나로 정리한 실행 예시입니다.
+
+포함된 내용:
+
+- 공개 데이터 로드
+- fixed SLM facade 사용 예시
+- `FinalHarness` 구현 예시
+- 로컬 runner
+- dev 정답 예시 기반 점검
+- DACON 제출용 `submission.csv` 생성
+
+이 baseline은 제출 형식과 코드 구조를 보여주는 약한 예시입니다. 고득점 솔루션은 `FinalHarness.answer_task()` 내부의 focal/target/control/scope/policy/plan 판단 로직을 참가자가 직접 개선해야 합니다.
+
+처음 시작할 때는 아래 순서를 추천합니다.
+
+1. task에서 object, record, visible history가 무엇인지 읽습니다.
+2. `FixedSLMClient.summarize_task()`로 보조 evidence를 얻습니다.
+3. `choose_focal`, `infer_target`, `decide_control`, `build_content_scope`, `build_policy`, `build_plan_events`를 하나씩 개선합니다.
+4. dev task로 스키마와 기본 동작을 확인합니다.
+5. screening task 700개에 대해 `submission.csv`를 생성합니다.
+
+fixed SLM facade는 정답을 직접 알려 주지 않습니다. 모든 참가자에게 같은 조건으로 제공되는 evidence helper이며, 최종 answer JSON은 참가자가 작성한 harness logic이 만들어야 합니다.
+- `plan_events[*].args`는 공개 ontology의 의미 bucket을 사용해 각 단계의 근거를 표시합니다. 특정 문자열을 외워 맞히는 것이 아니라, record/scope/policy 신호에서 필요한 근거를 구조화하는 연습으로 보세요.

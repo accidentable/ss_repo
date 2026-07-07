@@ -1,0 +1,5 @@
+## 7. 상위권 코드 검증 준비
+
+DACON public leaderboard에는 `submission.csv`를 제출합니다. 다만 상위권 참가자는 주최측 안내에 따라 같은 로직을 담은 `harness.py` 실행 가능본과 간단한 README를 추가 제출해야 할 수 있습니다.
+
+이때 `harness.py`는 이 노트북의 `FinalHarness`와 helper 함수들을 일반 Python 파일로 정리한 형태라고 생각하면 됩니다. 검증 환경에서는 `FinalHarness.answer_task(task, session)`을 task stream 순서대로 호출하므로, 특정 공개 task id에 맞춘 답안표보다 새로운 task에도 적용되는 일반화된 harness가 중요합니다.
